@@ -115,9 +115,9 @@
 <script type="module">
 import * as THREE from 'three/webgpu';
 import {
-  Fn, uniform, instancedArray, instanceIndex, float, uint, vec2, vec3, vec4, uvec2,
+  Fn, uniform, instancedArray, instanceIndex, float, vec2, vec3, vec4, uvec2,
   textureStore, texture, positionLocal, positionWorldDirection, cameraPosition, cameraViewMatrix,
-  varying, normalize, mix, smoothstep, saturate, max, pow, dot, length, exp, hash, screenUV, screenSize,
+  varying, normalize, mix, smoothstep, saturate, max, length, hash, screenUV,
   time, uv, billboarding, rand, positionGeometry, equirectUV, pass, luminance, sin, cos
 } from 'three/tsl';
 import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
@@ -627,15 +627,9 @@ const horizon = horizonColor(skyJpg.image);
 const uSky = uniform(1);
 const uSkyGrey = uniform(0);
 const uFlash = uniform(0);
-const uSkyRot = uniform(0);
 
 scene.environment = hdr;
-const skyDir = Fn(() => {
-  const d = positionWorldDirection;
-  const c = cos(uSkyRot), s = sin(uSkyRot);
-  return vec3(d.x.mul(c).sub(d.z.mul(s)), d.y, d.x.mul(s).add(d.z.mul(c)));
-})();
-const skyCol = texture(skyJpg, equirectUV(skyDir)).rgb;
+const skyCol = texture(skyJpg, equirectUV(positionWorldDirection)).rgb;
 const skyLum = luminance(skyCol);
 const stormTint = vec3(0.78, 0.84, 0.92);
 scene.backgroundNode = mix(skyCol, stormTint.mul(skyLum), uSkyGrey).mul(uSky).add(vec3(0.75, 0.82, 1.0).mul(uFlash).mul(0.35));
