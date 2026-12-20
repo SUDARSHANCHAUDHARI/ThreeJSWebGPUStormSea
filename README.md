@@ -1,6 +1,6 @@
 # ThreeJSWebGPUStormSea
 
-**Live demo:** not deployed yet
+**Live demo:** https://stormsea.sudarshantechlabs.com
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-green) ![three.js r187](https://img.shields.io/badge/three.js-r187-black) ![WebGPU](https://img.shields.io/badge/platform-WebGPU-blue)
 
@@ -10,7 +10,11 @@ ThreeJSWebGPUStormSea is a single-page WebGPU piece. A three-masted Dutch ship s
 
 ## Screenshots
 
-Screenshots will be added after the owner's review.
+![ThreeJSWebGPUStormSea screenshot 1: the storm on load](screenshots/screenshot-1.jpg)
+![ThreeJSWebGPUStormSea screenshot 2: the free camera after a drag](screenshots/screenshot-2.jpg)
+![ThreeJSWebGPUStormSea screenshot 3: lightning after pressing L](screenshots/screenshot-3.jpg)
+![ThreeJSWebGPUStormSea screenshot 4: the menu open](screenshots/screenshot-4.jpg)
+![ThreeJSWebGPUStormSea screenshot 5: the weather switched to calm](screenshots/screenshot-5.jpg)
 
 ## Overview
 
@@ -67,7 +71,19 @@ Requirements: a current Chrome, Edge or Safari with WebGPU (or any browser with 
 
 ## Deployment
 
-Not deployed yet. It is a static site with no build step: any static host works (for example Cloudflare Pages with the build command empty and the output directory `/`). `_headers` adds the security headers.
+Deployed to **Cloudflare Pages**, connected to this GitHub repo, at
+**https://stormsea.sudarshantechlabs.com**. Every push to `main` deploys automatically.
+
+| Setting | Value |
+| --- | --- |
+| Production branch | `main` |
+| Framework preset | None |
+| Build command | (empty, there is no build) |
+| Build output directory | `/` |
+
+`_headers` adds the security headers. There is no `_redirects`: it is one page with no routes.
+
+**Visit counter.** `functions/api/visits.js` is a Cloudflare Pages Function at `/api/visits` (GET reads, POST adds one). The page counts one visit per browser per day and shows the total in the bottom-right corner. The count is stored in the shared D1 database `sudarshantechlabs-visits`, bound to the Pages project as `DB`, in the row `stormsea`; the table creates itself. Without the binding, or on a local server, the counter simply stays hidden.
 
 ## License
 
