@@ -1,6 +1,6 @@
 # ThreeJSWebGPUStormSea
 
-**Live demo:** https://stormsea.three.sudarshantechlabs.com
+**Live demo:** https://stormsea-three.sudarshantechlabs.com
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-green) ![three.js r187](https://img.shields.io/badge/three.js-r187-black) ![WebGPU](https://img.shields.io/badge/platform-WebGPU-blue)
 
@@ -72,7 +72,7 @@ Requirements: a current Chrome, Edge or Safari with WebGPU (or any browser with 
 ## Deployment
 
 Served by the shared **threejs-sites** Cloudflare Worker at
-**https://stormsea.three.sudarshantechlabs.com**. A push to `main` does not deploy: after a change, redeploy from the `stl-edge` repo.
+**https://stormsea-three.sudarshantechlabs.com**. A push to `main` does not deploy: after a change, redeploy from the `stl-edge` repo.
 
 | Setting | Value |
 | --- | --- |
