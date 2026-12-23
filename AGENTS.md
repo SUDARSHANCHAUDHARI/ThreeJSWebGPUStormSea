@@ -22,6 +22,10 @@ ThreeJSWebGPUStormSea is a single static page, `index.html`, with no build step.
 - Change the look only when the project owner asks, one part at a time.
 - The owner approved the current look on 2026-12-20.
 
+## Deployment and visit counter
+
+The site is served by the shared `threejs-sites` Cloudflare Worker, deployed from the `stl-edge` repository. The Worker answers `/api/visits` and holds the D1 binding `DB` (database `sudarshantechlabs-visits`); this page counts in the row `stormsea`. `functions/api/visits.js` is the older Cloudflare Pages version of the endpoint, kept but not deployed: changing it does not change the live site.
+
 ## Verification
 
 Syntax-check the module script before committing:
