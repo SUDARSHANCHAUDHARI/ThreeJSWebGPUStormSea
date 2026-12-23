@@ -28,7 +28,7 @@ Each frame the GPU runs 36 compute passes: per cascade it builds the wave spectr
 - **Lightning**: in a storm it strikes every 2.5 to 7.5 s in the direction you are looking, as a branching bolt that lights the sky, the sea and the ship. Click the sea to strike there in any weather, or press `L`.
 - **Cameras**: **Auto** cuts between five slow shots (chase, side, bow, orbit, high) every 11 s with a 2.6 s blend; pick one, or **Free** to drag around the ship. The camera never dips below the long swell.
 - **Sky and light**: a real photographed sky (Poly Haven, CC0) lights the scene and fills the background; the sun is found from the sky's brightest pixels. Storms grey and darken it.
-- **Frame-rate meter**: FPS, frame time, render size in pixels and megapixels, render scale, WebGPU or WebGL2, and the ocean's FFT size.
+- **Frame-rate meter**: FPS, frame time, render size in pixels and megapixels, render scale, WebGPU or WebGL2, and the ocean's FFT size. On an Apple M4 Pro in Chrome Beta (December 2026), the storm at 2880 × 1800 with WebGPU and full render scale showed 144 FPS, which is that display's limit.
 - **Adaptive render scale**: with **Auto**, the render scale steps between 0.5 and 1 to hold the target frame rate (30, 60 or 120). Or fix it at 0.5, 0.75 or 1.
 - A hamburger button opens the settings: **Weather**, **Camera**, **Render scale**, **Target FPS**, **Field of view** and **Film grain**.
 - Keyboard shortcuts: `W` weather, `C` camera, `L` lightning, `H` hide the interface, `Space` pause.
